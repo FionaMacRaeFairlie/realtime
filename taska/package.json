@@ -1,0 +1,12 @@
+{
+  "name": "lab9_task2",
+  "version": "0.0.1",
+  "description": "my first socket.io app",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.16.4",
+    "ws": "^8.18.3"
+  }
+}

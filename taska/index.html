@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      .column {
+          float: left;
+          width: 50%;
+      }
+      .container:after {
+          content: "";
+          display: table;
+          clear: both;
+      }
+      #content{
+          color:forestgreen;
+      }
+      #wscontent{
+          color:tomato;
+      }
+      body {
+        padding: 50px;
+        font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+      }
+  </style>
+  </head>
+  <body>
+    <h1>Realtime Lab Task 1</h1>
+
+    <div class="container">
+      <div class="column">
+        <h2>Polling</h2>
+        <div id="content"></div>
+      </div>
+      <div class="column">
+          <h2>WebSocket</h2>
+          <div id="wscontent"></div>
+      </div>
+    </div>
+
+    <script>
+      window.onload = function(){
+
+        // POLLING 
+
+        // polling - get page element
+        const content = document.getElementById("content");
+        content.innerHTML = "starting";
+        
+        // start polling at fixed intervals
+        setInterval(async function(){ 
+            const response = await fetch('/value');
+            const data = await response.text();
+            console.log(data);
+            content.innerHTML += "<br /> " + data;
+          }, 3000);
+
+        // WEBSOCKET
+
+        // websocket - get page element 
+        const wscontent = document.getElementById("wscontent");
+        wscontent.innerHTML = "starting";
+        
+        // websocket - connect and start listening for messages
+        const connection = new WebSocket('ws://127.0.0.1:8080');
+        connection.onopen = function () {
+            console.log("WebSocket connection open on client");
+        };
+        connection.onmessage = function (message) {
+          wscontent.innerHTML += "<br /> " + message.data;
+        };
+
+      }
+    </script>
+  </body>
+</html>
